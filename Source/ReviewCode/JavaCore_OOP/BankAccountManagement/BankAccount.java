@@ -3,10 +3,10 @@ package JavaCore_OOP.BankAccountManagement;
 import java.math.BigDecimal;
 import java.util.Scanner ;
 public class BankAccount {
-    private String accountNumber ;
-    private String ownerName ;
-    private BigDecimal balance ;
-    private boolean active ;
+    protected String accountNumber ;
+    protected String ownerName ;
+    protected BigDecimal balance ;
+    protected boolean active ;
 
     public String getAccountNumber() {
         return accountNumber;
@@ -24,7 +24,7 @@ public class BankAccount {
         this.ownerName = ownerName;
     }
 
-    private void setBalance(BigDecimal balance) {
+    protected void setBalance(BigDecimal balance) {
         if (balance != null && balance.compareTo(BigDecimal.ZERO) >= 0) {
         this.balance = balance;
         }
@@ -33,7 +33,7 @@ public class BankAccount {
         }
     }
 
-    public boolean isActive() {
+    public boolean getisActive() {
         return active;
     }
 
@@ -65,7 +65,7 @@ public class BankAccount {
             System.out.println("Nhấn '1'.Tiếp tục nếu bạn muốn rút số tiền hiện tại\n'2'Nếu bạn muốn hoàn tác thủ tục ");
             if ( n != 1 && ( momentAmount == null || momentAmount.compareTo(BigDecimal.ZERO) <= 0 ) ) {
                     throw new RuntimeException("Số tiền nạp vào không được nhỏ hơn 0") ;
-            } else if (amount.compareTo(getBalance())>0) {
+            } else if (amount.compareTo(momentAmount)>0) {
                 throw  new RuntimeException("Tài khoản không đủ số dư để rút") ;
             } else  {
                 momentAmount = momentAmount.subtract(amount) ;
@@ -90,6 +90,15 @@ public class BankAccount {
     public void displayInfor () {
         System.out.println("Thông tin tài khoản : ");
         System.out.println("Mã tài khoản :"+accountNumber+" Tên chủ sở hữu :"+ownerName+" Số dư :"+balance+" Trạng thái tài khoản hiện tại :"+active);
+    }
+    public boolean mathesDecision () {
+        boolean check = false ;
+        BigDecimal nowAmount = getBalance()  ;
+            if (nowAmount.compareTo(BigDecimal.valueOf(1000.00))>=0 ) {
+                check = true     ;
+            }
+            System.out.println("Số dư tối thiểu sau khi giao dịch >1000.00đ");
+        return check;
     }
 
 }

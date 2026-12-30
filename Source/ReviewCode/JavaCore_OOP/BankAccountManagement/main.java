@@ -8,7 +8,10 @@ public class main {
         Scanner sc = new Scanner(System.in) ;
         BankAccount bank01 = new BankAccount("VN-1000706499","Nguyễn Trần Gia Hân", BigDecimal.valueOf(5000.00), true) ;
         BankAccount bank02 = new BankAccount("VN-201104264" , "Đặng Hoàng Giang",BigDecimal.valueOf(2000.00) , true ) ;
-//        BankAccount bank03 = new BankAccount("VN-102006789" , "Nguyên Thị Cẩm Kiều" , BigDecimal.valueOf(7000.00) , true) ;
+        BankAccount bank03 = new BankAccount("VN-102006789" , "Nguyên Thị Cẩm Kiều" , BigDecimal.valueOf(7000.00) , true) ;
+        BankAccount bank04 = new CurrentAccount("VN-102000008" , "Truong Gia Bảo" , BigDecimal.valueOf(15000.00) , true , BigDecimal.valueOf(500.00)) ;
+        BankAccount bank05 = new SavingsAccount("VN-102000009" , "Truong Gia Bảo" , BigDecimal.valueOf(15000.00) , true,BigDecimal.valueOf(500.00)) ;
+        SavingsAccount savingsAccount = new SavingsAccount() ;
         BankService service = new BankService() ;
         while (true) {
             System.out.println("0.Thoát chương trình");
@@ -18,8 +21,10 @@ public class main {
             System.out.println("4.Quản lí tài khoản ngân hàng ");
             System.out.println("5.Khóa tài khoản ngân hàng ");
             System.out.println("6.Chuyển tiền ");
+            System.out.println("7.Lãi suất (Tài khoản tiết kiệm ).");
+            System.out.println("8. Bảo trì hai tài khoản làm test case");
             System.out.println("Nhập lựa chọn của bạn !");
-            int choice ;
+            int choice , choose ;
             int n ;
             BigDecimal amount ;
             try {
@@ -71,7 +76,7 @@ public class main {
                     BigDecimal money = sc.nextBigDecimal();
                     sc.nextLine();
                     System.out.println("Nhấn '1'.Tiếp tục nếu bạn muốn nạp số tiền  hiện tại\n'2'Nếu bạn muốn hoàn tác thủ tục ");
-                    int choose = sc.nextInt();
+                    choose = sc.nextInt();
                     bank01.withdraw(choose , money);
                     break;
                 case 4:
@@ -109,6 +114,36 @@ public class main {
                         sc.nextLine() ;
                         service.transfer(n ,  bank02 , bank01 , amount );
                     }
+                    break;
+                case 7 :
+                    boolean check03 = bank03.getisActive();
+                    if (!check03){
+                        System.out.println("Tài khoản đã bị khóa ");
+                        break;
+                    }
+                    System.out.println("Rút tền có % lãi suất ");
+                    while (true) {
+                        System.out.println("Nhập số tiền bạn cần rút: ");
+                        amount = sc.nextBigDecimal();
+                        sc.nextLine();
+                        System.out.println("Nhấn '1'.Tiếp tục nếu bạn muốn nạp số tiền  hiện tại\n'2'Nếu bạn muốn hoàn tác thủ tục ");
+                        choose = sc.nextInt();
+                        bank03.withdraw(choose, amount);
+                        boolean result = bank03.mathesDecision() ;
+                        if (result) {
+                            break;
+                        }
+                    }
+                    break;
+
+                case 8 :
+                    System.out.println("Bảo trì hai tài khoản test case ");
+                    System.out.println("Nhấn '1'.Tiếp tục nếu bạn muốn nạp số tiền  hiện tại\n'2'Nếu bạn muốn hoàn tác thủ tục ");
+                    n = sc.nextInt();
+                    sc.nextLine() ;
+                    bank05.withdraw(n  , BigDecimal.valueOf(600.00));
+                    bank04.withdraw( n , BigDecimal.valueOf(600.00));
+                    break;
             }
         }
     }
